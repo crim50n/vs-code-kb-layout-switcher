@@ -90,3 +90,5 @@ typings/
 *.vsix
 /out
 /.vscode-test
+yarn.lock
+/changelog-add-ru.md
