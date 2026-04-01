@@ -1,83 +1,24 @@
-<p align="center">
-  <img src="img/icon.png" alt="Keyboard Layout Switcher Logo" width="512" />
-</p>
-
 # Keyboard Layout Switcher
 
-VS Code extension to quickly switch the keyboard layout of selected text between supported language pairs. Useful for correcting text typed in the wrong layout (e.g., Russian instead of English, or vice versa).
+Fork of [crim50n/vs-code-kb-layout-switcher](https://github.com/crim50n/vs-code-kb-layout-switcher). See the original README for full documentation.
 
----
+## Changes
 
-## Features
+### `de-ru` layout — German QWERTZ ↔ Russian ЙЦУКЕН
 
-- **Two-way keyboard layout conversion** for selected text.
-- Supports multiple language pairs:
-  - Russian (ЙЦУКЕН) ↔ English (QWERTY)
-  - Ukrainian (ІЇЄ) ↔ English (QWERTY)
-  - German (QWERTZ) ↔ English (QWERTY)
-- Detects the direction of conversion automatically based on the selected text.
-- Command available via Command Palette and context menu (when text is selected).
-- Configurable active layout pair via extension settings.
+The original extension only had `ru-en`, `ua-en`, and `de-qwertz` layouts. The new `de-ru` layout supports users who switch between German and Russian keyboards.
 
----
+Key differences from `ru-en`:
+- `z` and `y` are swapped (QWERTZ vs QWERTY)
+- German umlauts map to their positional Russian equivalents: `ä→э`, `ö→ж`, `ü→х`, `ß→?`
+- Reverse direction (`ru→de`) works automatically
 
-## How to Use
+`de-ru` is set as the default layout.
 
-1. **Select** the text typed in the wrong keyboard layout.
-2. Perform one of the following actions:
-   - Open the **Command Palette** (`Ctrl+Shift+P` on Windows/Linux, `Cmd+Shift+P` on Mac), type and select the `Switch Layout` command;
-   - Use the **editor context menu**: right-click the selected text and choose `Switch Layout`;
-   - Hover over the selected text to reveal the **floating menu** (hover) — a tooltip with the `Switch Layout` button will appear.
-3. The selected text will be converted to the corresponding layout according to the active layout pair in the settings.
+### `switchClipboard` command
 
-> **Notes:**
-> - The command works only when text is selected.
-> - The conversion direction (to or from) is determined automatically based on the content of the selected text.
+The original `keyswitch.switch` command only works inside the VSCode text editor — not in chat inputs, quick input boxes, or other non-editor fields. This became especially relevant with the rise of AI chat panels (Copilot, Claude, etc.) built into the IDE.
 
----
+`keyswitch.switchClipboard` reads text from the clipboard, transforms it, and writes the result back.
 
-## Extension Settings
-
-You can configure the active keyboard layout pair for conversion:
-
-- Open **Settings** (`Ctrl+,` or `Cmd+,`).
-- Search for `Keyboard Layout Switcher`.
-- Change the **Active Layout** (`keyswitch.activeLayout`) to one of:
-  - `ru-en` — Russian (ЙЦУКЕН) ↔ English (QWERTY)
-  - `ua-en` — Ukrainian (ІЇЄ) ↔ English (QWERTY)
-  - `de-qwertz` — German (QWERTZ) ↔ English (QWERTY)
-
----
-
-## Supported Language Pairs
-
-| Layout Key  | First Language | Second Language | Description                       |
-|-------------|:-------------:|:--------------:|-----------------------------------|
-| ru-en       |   Russian     |    English     | ЙЦУКЕН ↔ QWERTY                   |
-| ua-en       |  Ukrainian    |    English     | ІЇЄ ↔ QWERTY                      |
-| de-qwertz   |   German      |    English     | QWERTZ ↔ QWERTY                   |
-
----
-
-## Requirements
-
-- Visual Studio Code **1.75.0** or higher
-
----
-
-## Known Issues
-
-- Only the selected text is converted. The extension does not change the keyboard layout globally.
-- Some special characters may not be mapped in all layouts.
-
----
-
-## Contributing
-
-Pull requests and suggestions are welcome! Please open an issue to discuss your idea or bug before submitting a PR.
-
----
-
-## License
-
-[MIT](LICENSE.md)
+**Simple fix:** select wrong text, then `Ctrl+C` → `Ctrl+Pause` → `Ctrl+V` — keep `Ctrl` held throughout. Done.
