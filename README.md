@@ -10,7 +10,7 @@ The original extension only had `ru-en`, `ua-en`, and `de-qwertz` layouts. The n
 
 Key differences from `ru-en`:
 - `z` and `y` are swapped (QWERTZ vs QWERTY)
-- German umlauts map to their positional Russian equivalents: `ä→э`, `ö→ж`, `ü→х`, `ß→?`
+- German umlauts map to their positional Russian equivalents: `ä→э`, `ö→ж`, `ü→х`, `ß→-`
 - Reverse direction (`ru→de`) works automatically
 
 `de-ru` is set as the default layout.
