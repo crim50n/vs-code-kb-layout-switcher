@@ -1,5 +1,11 @@
 # Keyboard Layout Switcher
 
+## Who is this for
+
+For those who somehow don't want to install Punto, Caramba on their computer — and all they need is to quietly and calmly type their "prayers" in their (probably already beloved) AI chat in VS Code.
+
+---
+
 Fork of [crim50n/vs-code-kb-layout-switcher](https://github.com/crim50n/vs-code-kb-layout-switcher). See the original README for full documentation.
 
 ## Changes
