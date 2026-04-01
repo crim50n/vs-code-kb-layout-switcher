@@ -11,7 +11,7 @@ A new `de-ru` layout was added for users who switch between German and Russian k
   - `ä` / `Ä` → `э` / `Э` (same key position: `'`)
   - `ö` / `Ö` → `ж` / `Ж` (same key position: `;`)
   - `ü` / `Ü` → `х` / `Х` (same key position: `[`)
-  - `ß` → `?` (same key position: `-`)
+  - `ß` → `-` (same key position: `?`)
 - Reverse direction (ru → de) is auto-generated, so `э→ä`, `ж→ö` etc. also work.
 
 **`de-ru` is set as the default layout.**

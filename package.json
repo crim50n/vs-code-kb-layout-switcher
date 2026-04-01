@@ -41,7 +41,7 @@
 		"keybindings": [
 			{
 				"command": "keyswitch.switchClipboard",
-				"key": "ctrl+pause"
+				"key": "ctrl+pausebreak"
 			}
 		],
 		"menus": {
