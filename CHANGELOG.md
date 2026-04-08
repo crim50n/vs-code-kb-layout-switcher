@@ -67,3 +67,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Refactored codebase for better maintainability.
 - Updated dependencies to their latest versions.
+
+## [0.2.1] - 2026-04-01
+
+### Added
+
+- `de-ru` layout (German QWERTZ ↔ Russian ЙЦУКЕН), set as default.
+- `switchClipboard` command (`Ctrl+Pause`) — converts clipboard text, works in AI chat panels and other non-editor fields.
+
+See [README](README.md) for details.

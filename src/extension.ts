@@ -17,6 +17,11 @@ const LAYOUT_PAIRS: { [key: string]: { from: any, to: any, fromLang: 'cyrillic' 
         from: { "y": "z", "z": "y", "Y": "Z", "Z": "Y", "[": "ü", "{": "Ü", "]": "+", "}": "*", ";": "ö", ":": "Ö", "'": "ä", "\"": "Ä", "-": "ß", "_": "?" },
         to: {},
         fromLang: 'latin'
+    },
+    'de-ru': {
+        from: { "`": "ё", "q": "й", "w": "ц", "e": "у", "r": "к", "t": "е", "z": "н", "u": "г", "i": "ш", "o": "щ", "p": "з", "[": "х", "]": "ъ", "a": "ф", "s": "ы", "d": "в", "f": "а", "g": "п", "h": "р", "j": "о", "k": "л", "l": "д", ";": "ж", "'": "э", "y": "я", "x": "ч", "c": "с", "v": "м", "b": "и", "n": "т", "m": "ь", ",": "б", ".": "ю", "/": ".", "~": "Ё", "Q": "Й", "W": "Ц", "E": "У", "R": "К", "T": "Е", "Z": "Н", "U": "Г", "I": "Ш", "O": "Щ", "P": "З", "{": "Х", "}": "Ъ", "A": "Ф", "S": "Ы", "D": "В", "F": "А", "G": "П", "H": "Р", "J": "О", "K": "Л", "L": "Д", ":": "Ж", "\"": "Э", "Y": "Я", "X": "Ч", "C": "С", "V": "М", "B": "И", "N": "Т", "M": "Ь", "<": "Б", ">": "Ю", "?": ",", "@": "\"", "#": "№", "$": ";", "^": ":", "&": "?", "|": "/", "ä": "э", "ö": "ж", "ü": "х", "ß": "-", "Ä": "Э", "Ö": "Ж", "Ü": "Х" },
+        to: {},
+        fromLang: 'latin'
     }
 };
 
@@ -103,10 +108,33 @@ export function activate(context: vscode.ExtensionContext) {
         });
     });
 
+    // Transforms clipboard text between layouts, then user pastes manually with Ctrl+V
+    const switchClipboardCommand = vscode.commands.registerCommand('keyswitch.switchClipboard', async () => {
+        const config = vscode.workspace.getConfiguration('keyswitch');
+        const activeLayoutKey = config.get<string>('activeLayout', 'ru-en');
+        const layoutPair = LAYOUT_PAIRS[activeLayoutKey];
+
+        if (!layoutPair) {
+            vscode.window.showErrorMessage(`Layout switcher: The selected layout "${activeLayoutKey}" was not found.`);
+            return;
+        }
+
+        const text = await vscode.env.clipboard.readText();
+        if (!text) {
+            vscode.window.showInformationMessage('Clipboard is empty. Copy text first.');
+            return;
+        }
+
+        const direction = detectDirection(text, layoutPair.fromLang);
+        const transformMap = direction === 'to' ? layoutPair.from : layoutPair.to;
+        const switched = transformText(text, transformMap);
+        await vscode.env.clipboard.writeText(switched);
+    });
+
     const hoverProvider = vscode.languages.registerHoverProvider(
         { scheme: 'file' },
         new SwitchLayoutHoverProvider()
     );
 
-    context.subscriptions.push(switchCommand, hoverProvider);
+    context.subscriptions.push(switchCommand, switchClipboardCommand, hoverProvider);
 }
